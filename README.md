@@ -29,10 +29,13 @@ A comprehensive web application that provides real-time weather data and detaile
 - **Real Data**: All information fetched from reliable APIs
 
 ## 📸 Screenshots
+ screenshots inside this folder path 
 
-| Desktop View | Mobile View |
-|--------------|-------------|
-| ![Desktop](https://via.placeholder.com/400x250/667eea/ffffff?text=Desktop+View) | ![Mobile](https://via.placeholder.com/200x400/764ba2/ffffff?text=Mobile+View) |
+```
+Screenshots/
+  image.png
+  resultpage.png
+```
 
 ## 🏗️ System Architecture
 
