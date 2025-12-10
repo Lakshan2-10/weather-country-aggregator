@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather & Country Info Aggregator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-globe-americas"></i> Weather & Country Info Aggregator</h1>
+            <p class="subtitle">Get comprehensive country information and real-time weather data in one place</p>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input 
+                    type="text" 
+                    id="countryInput" 
+                    placeholder="Enter country name (e.g., United States, Japan, Germany)..."
+                    autocomplete="off"
+                >
+                <button id="searchBtn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <div id="suggestions" class="suggestions"></div>
+            
+            <div class="examples">
+                <span>Try: </span>
+                <button class="example-btn" data-country="United States">USA</button>
+                <button class="example-btn" data-country="Japan">Japan</button>
+                <button class="example-btn" data-country="Germany">Germany</button>
+                <button class="example-btn" data-country="Australia">Australia</button>
+                <button class="example-btn" data-country="Brazil">Brazil</button>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Fetching data...</p>
+        </div>
+
+        <div class="error" id="error" style="display: none;"></div>
+
+        <main id="results" style="display: none;">
+            <div class="dashboard">
+                <!-- Country Info Card -->
+                <div class="card country-card">
+                    <h2><i class="fas fa-flag"></i> Country Information</h2>
+                    <div class="card-content">
+                        <div class="flag-header">
+                            <img id="countryFlag" src="" alt="Flag">
+                            <div>
+                                <h3 id="countryName"></h3>
+                                <p id="countryOfficialName" class="official-name"></p>
+                            </div>
+                        </div>
+                        
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <i class="fas fa-landmark"></i>
+                                <div>
+                                    <label>Capital</label>
+                                    <span id="capital"></span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <label>Population</label>
+                                    <span id="population"></span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-globe"></i>
+                                <div>
+                                    <label>Region</label>
+                                    <span id="region"></span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-language"></i>
+                                <div>
+                                    <label>Languages</label>
+                                    <span id="languages"></span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-money-bill-wave"></i>
+                                <div>
+                                    <label>Currency</label>
+                                    <span id="currency"></span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-ruler-combined"></i>
+                                <div>
+                                    <label>Area</label>
+                                    <span id="area"></span>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <label>Time Zones</label>
+                                    <span id="timezones"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weather Card -->
+                <div class="card weather-card">
+                    <h2><i class="fas fa-cloud-sun"></i> Current Weather</h2>
+                    <div class="card-content">
+                        <div class="weather-header">
+                            <div>
+                                <h3 id="weatherLocation"></h3>
+                                <p id="weatherDescription" class="weather-desc"></p>
+                            </div>
+                            <div class="weather-icon">
+                                <img id="weatherIcon" src="" alt="Weather Icon">
+                                <h1 id="temperature"></h1>
+                            </div>
+                        </div>
+                        
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <i class="fas fa-temperature-half"></i>
+                                <div>
+                                    <label>Feels Like</label>
+                                    <span id="feelsLike"></span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-droplet"></i>
+                                <div>
+                                    <label>Humidity</label>
+                                    <span id="humidity"></span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-wind"></i>
+                                <div>
+                                    <label>Wind Speed</label>
+                                    <span id="windSpeed"></span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-gauge"></i>
+                                <div>
+                                    <label>Pressure</label>
+                                    <span id="pressure"></span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-sun"></i>
+                                <div>
+                                    <label>Sunrise</label>
+                                    <span id="sunrise"></span>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-moon"></i>
+                                <div>
+                                    <label>Sunset</label>
+                                    <span id="sunset"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timestamp">
+                <p>Data fetched on: <span id="timestamp"></span></p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by: 
+                <a href="https://openweathermap.org/api" target="_blank">OpenWeatherMap API</a> and 
+                <a href="https://restcountries.com/" target="_blank">REST Countries API</a>
+            </p>
+            <p class="note">Note: Weather data is for the capital city of the selected country</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
